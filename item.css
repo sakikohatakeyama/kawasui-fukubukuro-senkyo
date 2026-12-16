@@ -149,5 +149,39 @@ ul{list-style:none}
 .caution li{position:relative;margin-top:20px;padding-left:1.1em;font-weight:500;font-size:36px;line-height:1.6;color:var(--sub)}
 .caution li::before{content:"※";position:absolute;left:0}
 
+/* ===== 12/16 赤背景＋白カード・中央揃え（MOGU福袋のイメージ） ===== */
+.blk,.kuji,.pick,.bag1,.bag2,.bag3,.info,.caution,.senkyo{padding:56px 40px;border:0;background:var(--red) radial-gradient(circle at 50% 100%,transparent 26px,rgba(255,255,255,.07) 27px 30px,transparent 31px,transparent 38px,rgba(255,255,255,.07) 39px 42px,transparent 43px) 0 0/90px 46px;color:var(--ink);text-align:center}
+.fv{padding:50px 50px 54px;color:#fff}
+.card{padding:54px 44px;background:#fff;border-radius:28px;box-shadow:0 10px 0 rgba(110,8,4,.35)}
+.card--dark{background:#000;color:#fff;border:8px solid var(--gold)}
+/* 赤地の上の見出しは白 */
+.h2{color:#fff}
+.h2 small{color:var(--gold)}
+.bag__hd{justify-content:center;margin-bottom:34px;color:#fff;text-align:left}
+.bag__l{background:#fff;color:var(--red)}
+.bag__by{color:var(--gold)}
+.bag__mini{justify-content:center;margin-bottom:30px;color:#fff}
+.bag__mini span{background:#fff;color:var(--red)}
+.bag__catch{margin-top:0}
+.bag__img{margin-top:30px}
+/* 一覧 */
+.pk li{text-align:left;border:0;box-shadow:0 8px 0 rgba(110,8,4,.35)}
+/* 中身リストは中央に寄せた箱の中で左揃え */
+.inbox{margin-top:0;border:0;padding:0}
+.inbox ul{display:inline-block;text-align:left}
+.price{margin-top:34px}
+/* ひとことは顔→名前→一言→本文を縦に中央 */
+.voice{flex-direction:column;gap:14px}
+.voice__q{margin-top:26px}
+.voice__t{text-align:center}
+.ways-ttl{margin:0}
+.is-extra .ways-ttl{margin-top:0}
+/* 商品情報・ご注意 */
+.info .card{padding:44px 36px}
+.info table{margin-top:0}
+.caution ul{text-align:left}
+.caution__ttl{margin-bottom:6px}
+.kuji .card{padding:50px 36px}
+
 /* 書き出し用：URLの最後に #b05 などを付けると、そのブロックだけ表示 */
 .wrap:has(.blk:target) .blk:not(:target){display:none}

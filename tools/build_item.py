@@ -30,8 +30,9 @@ count = lambda items: len(re.findall(r'<li', items))
 note_small = lambda s: re.sub(r'(※[^<]*)', r'<span class="nt">\1</span>', s)
 
 blocks = []
-def blk(cls, body):
-    blocks.append(f'<section class="blk {cls}" id="b{len(blocks)+1:02d}">\n{body}\n</section>')
+def blk(cls, body, head='', card='card'):
+    inner = f'<div class="{card}">\n{body}\n</div>' if card else body
+    blocks.append(f'<section class="blk {cls}" id="b{len(blocks)+1:02d}">\n{head}{inner}\n</section>')
 
 # 1 FV
 thumbs = '\n'.join(f'<li><img src="images/staff/{b["k"].lower()}-list-1216.jpg" alt="" width="600" height="600"><span class="th__l">{b["k"]}</span><span class="th__p">{b["now"]}<i>円</i></span></li>' for b in bags)
@@ -42,7 +43,7 @@ blk('fv', f'''<p class="fv__logo"><img src="images/logo-kawasui.png" alt="うな
 <ul class="th">
 {thumbs}
 </ul>
-<p class="fv__term"><span>販売期間</span>2026.12.24（木）0:00 〜 2027.1.18（月）13:59</p>''')
+<p class="fv__term"><span>販売期間</span>2026.12.24（木）0:00 〜 2027.1.18（月）13:59</p>''', card='')
 
 # 2 開運くじ
 blk('kuji', '''<p class="kuji__t"><em>さらに！</em>どの福袋を選んでも<br><em>開運「福鰻くじ」</em>が<br>付いてきます！</p>
@@ -52,26 +53,23 @@ blk('kuji', '''<p class="kuji__t"><em>さらに！</em>どの福袋を選んで�
 
 # 3 5種類から選ぶ
 pick = '\n'.join(f'''<li><span class="pk__l">{b["k"]}</span><img src="images/staff/{b["k"].lower()}-face.jpg" alt="" width="400" height="400"><div class="pk__t"><small>{role[b["k"]]}</small><b>{flat(b["ttl"])}</b><p class="pk__p"><s>約{b["was"]}円相当が</s><b>{b["now"]}<i>円</i></b></p></div></li>''' for b in bags)
-blk('pick', f'''<h2 class="h2"><small>5 FUKUBUKURO</small>5種類からお選びください</h2>
-<ul class="pk">
+blk('pick', f'''<ul class="pk">
 {pick}
-</ul>''')
+</ul>''', head='<h2 class="h2"><small>5 FUKUBUKURO</small>5種類からお選びください</h2>\n', card='')
 
 # 4 総選挙
 blk('senkyo', '''<p class="senkyo__lb">ただいま開催中</p>
 <p class="senkyo__ttl">幸せ福袋 総選挙</p>
 <p class="senkyo__t">いちばん選ばれた福袋がNo.1に！<br>No.1福袋の購入者から<br><b>抽選5名様</b>に</p>
 <p class="senkyo__off"><b>5,000</b><span><i>円</i><i>OFF</i></span></p>
-<p class="senkyo__cp">クーポンプレゼント</p>''')
+<p class="senkyo__cp">クーポンプレゼント</p>''', card='card card--dark')
 
 # 各福袋（1：見出し＋写真　2：セット内容＋価格　3：食べ方（あれば）＋ひとこと）
 for b in bags:
     k = b['k']; lk = k.lower()
-    blk(f'bag1 bag-{lk}', f'''<div class="bag__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{b["ttl"]}</h2></div></div>
-<p class="bag__catch">{b["catch"]}</p>
+    blk(f'bag1 bag-{lk}', head=f'''<div class="bag__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{b["ttl"]}</h2></div></div>\n''', body=f'''<p class="bag__catch">{b["catch"]}</p>
 <div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>''')
-    blk(f'bag2 bag-{lk}', f'''<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>
-<div class="inbox">
+    blk(f'bag2 bag-{lk}', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=f'''<div class="inbox">
 <p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p>
 <ul>{b["items"]}</ul>
 </div>
@@ -81,19 +79,17 @@ for b in bags:
 <p class="price__tax">{b["note"]}</p>
 </div>''')
     if b['extra']:
-        blk(f'bag3 bag-{lk} is-extra', f'''<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>
-{note_small(b['extra'])}''')
-    blk(f'bag3 bag-{lk}', f'''<div class="voice">
+        blk(f'bag3 bag-{lk} is-extra', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=note_small(b['extra']))
+    blk(f'bag3 bag-{lk}', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=f'''<div class="voice">
 <img src="images/staff/{lk}-face.jpg" alt="" width="400" height="400">
 <p class="voice__by">{b["by"]}</p>
 </div>
 <p class="voice__q">{b["q"]}</p>
 <p class="voice__t">{b["voice"]}</p>
-<p class="bag__sel">ご注文の際は選択肢で<br><b>「{k}：{flat(b["ttl"])}」</b>をお選びください</p>''')
+<p class="bag__sel">ご注文の際は選択肢で<br><b>「{k}：{flat(b["ttl"])}」</b><br>をお選びください</p>''')
 
 # 商品情報
-blk('info', '''<h2 class="h2"><small>INFORMATION</small>商品情報</h2>
-<table>
+blk('info', head='<h2 class="h2"><small>INFORMATION</small>商品情報</h2>\n', body='''<table>
 <tr><th>商品名</th><td>うなぎ屋かわすい<br>幸せ福袋2027<br>（A〜Eの5種類から選択）</td></tr>
 <tr><th>内容</th><td>各福袋のセット内容をご覧ください</td></tr>
 <tr><th>産地</th><td class="todo">要確認</td></tr>
