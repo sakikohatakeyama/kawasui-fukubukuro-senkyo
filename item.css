@@ -1,0 +1,166 @@
+/* 商品ページ（幸せ福袋2027）— 総選挙ページと同じ赤×金×黒。動きなし・スマホファースト */
+:root{
+  --red:#d8231b;
+  --red-d:#a9170f;
+  --ink:#1b1b1b;
+  --sub:#4a4440;
+  --paper:#fbfaf6;
+  --cream:#f3eee4;
+  --line:#e2dbcf;
+  --gold:#f5b800;
+  --goth:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --heavy:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+  --num:"Jost","Noto Sans JP",sans-serif;
+  --stage:radial-gradient(ellipse at 50% 22%,#ef3a2e 0%,#c8170f 48%,#8f0c08 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#efe9df;color:var(--ink);font-family:var(--goth);font-weight:500;font-size:16px;line-height:1.75;font-feature-settings:"palt";text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+ul{list-style:none}
+.wrap{max-width:750px;margin:0 auto;background:var(--paper);overflow:hidden}
+.nw{white-space:nowrap}
+
+/* 見出し */
+.h2{font-family:var(--heavy);font-size:28px;line-height:1.35;text-align:center;letter-spacing:.04em}
+.h2 small{display:block;margin-bottom:4px;font-family:var(--num);font-weight:600;font-size:13px;letter-spacing:.3em;color:var(--red)}
+
+/* ===== FV ===== */
+.fv{position:relative;padding:22px 18px 26px;background:var(--stage);color:#fff;text-align:center}
+.fv__logo{display:inline-block;padding:8px 16px;background:#fff;border-radius:8px}
+.fv__logo img{width:150px}
+.fv__lb{display:block;width:fit-content;margin:18px auto 0;padding:4px 18px;background:#000;font-weight:900;font-size:19px;letter-spacing:.06em}
+.fv__lb b{font-family:var(--num);font-size:1.35em;line-height:1;color:var(--gold)}
+.fv__ttl{margin-top:8px;font-family:var(--heavy);line-height:1.05;letter-spacing:.02em}
+.fv__ttl span{display:block}
+.fv__ttl span:first-child{font-size:64px;color:var(--gold);text-shadow:0 3px 0 #6d0805}
+.fv__yr{margin-top:4px;font-family:var(--num)!important;font-weight:700;font-size:40px;letter-spacing:.12em;color:#fff}
+.fv__sub{display:inline-block;margin-top:12px;padding:4px 22px;border:2px solid #fff;font-weight:900;font-size:20px;letter-spacing:.12em}
+.fv__sub b{font-family:var(--num);font-size:1.3em;line-height:1;color:var(--gold)}
+.th{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+.th li{position:relative;grid-column:span 2;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000}
+.th li:nth-child(4){grid-column:2/4}
+.th li:nth-child(5){grid-column:4/6}
+.th__l{position:absolute;left:-3px;top:-3px;display:grid;place-items:center;width:30px;height:30px;background:var(--red);color:#fff;font-family:var(--num);font-weight:700;font-size:19px}
+.th__p{display:block;padding:3px 0 2px;background:#000;color:var(--gold);font-family:var(--num);font-weight:700;font-size:18px;line-height:1.2}
+.th__p i{font-style:normal;font-family:var(--goth);font-size:.6em;color:#fff}
+.fv__term{margin-top:20px;font-weight:700;font-size:15px;line-height:1.6;letter-spacing:.02em}
+.fv__term b{font-weight:700}
+.fv__term span{display:inline-block;margin-right:8px;padding:0 10px;background:var(--gold);color:#000;font-weight:900}
+
+/* ===== 開運くじ ===== */
+.kuji{padding:26px 16px 24px;background:#fff;text-align:center}
+.kuji__band{width:98%;margin:0 auto}
+.kuji__t{margin-top:18px;font-weight:900;font-size:clamp(17px,5.4vw,24px);line-height:1.55}
+.kuji__t em{font-style:normal;color:var(--red)}
+.kuji__img{margin-top:14px;border-radius:8px}
+.kuji__n{margin-top:8px;font-size:12px;color:var(--sub)}
+
+/* ===== 5種類から選ぶ ===== */
+.pick{padding:34px 16px 30px;background:var(--cream)}
+.pick__lead{margin-top:10px;font-size:15px;text-align:center}
+.pk{margin-top:18px}
+.pk li{position:relative;display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;margin-top:10px;padding:12px 12px 12px 10px;background:#fff;border:2px solid var(--ink);border-radius:10px}
+.pk__l{position:absolute;left:-2px;top:-2px;display:grid;place-items:center;width:26px;height:26px;background:var(--red);color:#fff;font-family:var(--num);font-weight:700;font-size:16px;border-radius:10px 0 8px 0}
+.pk li img{width:70px;height:70px;border-radius:50%;object-fit:cover}
+.pk__t small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.pk__t small span{padding:0 8px;background:var(--cream);color:var(--ink);font-weight:700;border-radius:20px}
+.pk__t b{display:block;margin-top:2px;font-weight:900;font-size:16px;line-height:1.35}
+.pk__p{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;margin-top:2px;line-height:1.2}
+.pk__p s{font-size:12px;color:var(--sub)}
+.pk__p b{margin:0;font-family:var(--num);font-weight:700;font-size:26px;color:var(--red)}
+.pk__p i{font-style:normal;font-family:var(--goth);font-size:.55em}
+.pick__note{margin-top:16px;font-weight:700;font-size:14px;text-align:center}
+
+/* ===== 総選挙 ===== */
+.senkyo{padding:26px 16px 24px;background:#000;color:#fff;text-align:center;border-top:4px solid var(--gold);border-bottom:4px solid var(--gold)}
+.senkyo__lb{display:inline-block;padding:0 12px;background:var(--red);font-weight:900;font-size:13px;letter-spacing:.1em}
+.senkyo__ttl{margin-top:6px;font-family:var(--heavy);font-size:30px;color:var(--gold);letter-spacing:.06em}
+.senkyo__t{margin-top:8px;font-weight:700;font-size:16px;line-height:1.6}
+.senkyo__t b{color:var(--gold)}
+.senkyo__off{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px;color:var(--gold);line-height:1}
+.senkyo__off b{font-family:var(--num);font-weight:700;font-size:66px}
+.senkyo__off span{display:flex;flex-direction:column;align-items:flex-start;font-weight:900}
+.senkyo__off span i{font-style:normal}
+.senkyo__off span i:first-child{font-size:20px}
+.senkyo__off span i:last-child{font-family:var(--num);font-size:26px}
+.senkyo__cp{margin-top:6px;font-weight:900;font-size:20px;letter-spacing:.08em}
+
+/* ===== 各福袋 ===== */
+.bag{padding:36px 16px 34px;background:var(--paper);border-top:6px solid var(--red)}
+.bag:nth-of-type(even){background:#fff}
+.bag__hd{display:flex;align-items:center;gap:12px}
+.bag__l{flex:none;display:grid;place-items:center;width:64px;height:64px;background:var(--red);color:#fff;font-family:var(--num);font-weight:700;font-size:44px;line-height:1;border-radius:8px}
+.bag__by{font-weight:700;font-size:13px;color:var(--red)}
+.bag__ttl{font-family:var(--heavy);font-size:26px;line-height:1.3}
+.bag__ttl br{display:none}
+.bag__catch{margin-top:12px;font-weight:700;font-size:16px;line-height:1.6}
+.bag__catch em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 62%,#ffe08a 62%)}
+.bag__img{position:relative;margin-top:14px;border:3px solid var(--ink)}
+.bag__img .kb{position:absolute;right:10px;bottom:10px;width:24%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.inbox{margin-top:18px;padding:18px 16px 14px;background:#fff;border:2px solid var(--ink)}
+.inbox__l{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;font-weight:900;font-size:18px}
+.inbox__l span{padding:0 10px;background:var(--red);color:#fff;font-size:13px;border-radius:20px}
+.inbox li{position:relative;padding:7px 0 7px 22px;border-bottom:1px dashed var(--line);font-weight:700;font-size:16px;line-height:1.5}
+.inbox li:last-child{border-bottom:0}
+.inbox li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;background:var(--red);border-radius:50%}
+.ways-ttl{margin-top:22px;font-weight:900;font-size:18px;text-align:center}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ways li{padding:12px 8px 10px;background:#fff;border:2px solid var(--ink);border-radius:10px;text-align:center}
+.ways li.oshi{border-color:var(--red);background:#fff4f2}
+.ways b{display:inline-block;padding:0 10px;background:var(--ink);color:#fff;font-size:13px;border-radius:20px}
+.ways li.oshi b{background:var(--red)}
+.ways p{margin-top:4px;font-weight:900;font-size:15px;line-height:1.4}
+.ways small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:var(--sub)}
+.week{display:grid;gap:6px;margin-top:10px}
+.week li{padding:10px 12px;background:#fff;border:2px solid var(--ink);border-radius:10px;font-weight:900;font-size:16px;text-align:center}
+.week b{margin-right:8px;color:var(--red)}
+.price{margin-top:22px;padding:16px 12px 14px;background:#000;color:#fff;text-align:center;border:3px solid var(--gold);border-radius:10px}
+.price__was{font-weight:700;font-size:16px}
+.price__was b{font-family:var(--num);font-size:24px;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.price__now{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--gold);line-height:1}
+.price__now i{padding:6px 6px;background:var(--red);color:#fff;font-style:normal;font-weight:900;font-size:14px;line-height:1.2}
+.price__now b{font-family:var(--num);font-weight:700;font-size:64px}
+.price__now small{font-weight:900;font-size:24px}
+.price__tax{margin-top:4px;font-size:13px}
+.voice{display:grid;grid-template-columns:84px 1fr;gap:12px;margin-top:22px}
+.voice img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--red)}
+.voice__by{font-weight:900;font-size:15px}
+.voice__by small{display:block;font-size:12px;color:var(--sub)}
+.voice__q{margin-top:4px;font-weight:900;font-size:16px;line-height:1.5;color:var(--red)}
+.voice__t{margin-top:6px;font-size:14px;line-height:1.8}
+.bag__sel{margin-top:20px;padding:10px 12px;background:var(--cream);font-size:13px;text-align:center;border-radius:8px}
+.bag__sel b{color:var(--red);white-space:nowrap}
+
+/* ===== 商品情報 ===== */
+.info{padding:36px 16px 30px;background:#fff;border-top:6px solid var(--red)}
+.info table{width:100%;margin-top:16px;border-collapse:collapse;font-size:14px}
+.info th,.info td{padding:10px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}
+.info th{width:28%;background:var(--cream);font-weight:700;white-space:nowrap}
+.info td.todo{background:#fff6c2;color:#a35c00;font-weight:700}
+
+/* ===== ご注意 ===== */
+.caution{padding:24px 16px 34px;background:#fff}
+.caution__ttl{font-weight:900;font-size:16px}
+.caution li{position:relative;margin-top:6px;padding-left:1em;font-size:13px;line-height:1.7;color:var(--sub)}
+.caution li::before{content:"※";position:absolute;left:0}
+
+/* ===== PC（中央750pxのまま） ===== */
+@media (min-width:600px){
+  .fv{padding:30px 40px 34px}
+  .fv__ttl span:first-child{font-size:92px}
+  .fv__yr{font-size:52px}
+  .th{gap:12px}
+  .kuji,.pick,.bag,.info,.caution,.senkyo{padding-left:40px;padding-right:40px}
+  .h2{font-size:34px}
+  .bag__ttl{font-size:32px}
+  .bag__ttl br{display:inline}
+  .price__now b{font-size:76px}
+}
+@media (max-width:360px){
+  .fv__ttl span:first-child{font-size:56px}
+  .pk li{grid-template-columns:56px 1fr}
+  .pk li img{width:56px;height:56px}
+  .pk__p b{font-size:21px}
+  .price__now b{font-size:56px}
+}
