@@ -34,16 +34,16 @@ def blk(cls, body, head='', card='card'):
     inner = f'<div class="{card}">\n{body}\n</div>' if card else body
     blocks.append(f'<section class="blk {cls}" id="b{len(blocks)+1:02d}">\n{head}{inner}\n</section>')
 
-# 1 FV
-thumbs = '\n'.join(f'<li><img src="images/staff/{b["k"].lower()}-list-1216.jpg" alt="" width="600" height="600"><span class="th__l">{b["k"]}</span><span class="th__p">{b["now"]}<i>円</i></span></li>' for b in bags)
-blk('fv', f'''<p class="fv__logo"><img src="images/logo-kawasui.png" alt="うなぎ屋かわすい" width="960" height="160"></p>
-<p class="fv__lb">かわすい<b>5</b>名が本気で選んだ</p>
-<h1 class="fv__ttl">幸せ福袋<span>2027</span></h1>
-<p class="fv__sub">選べる<b>5</b>種類</p>
-<ul class="th">
-{thumbs}
-</ul>
-<p class="fv__term"><span>販売期間</span>2026.12.24（木）0:00 〜 2027.1.18（月）13:59</p>''', card='')
+# 1 FV（ユーザー作 総選挙福袋.psd の素材を 1000×1500 に組み直し）
+blk('fv2', '''<img class="fv2__photo" src="images/fv2027/photo.jpg" alt="" width="1086" height="1184">
+<img class="fv2__logo" src="images/fv2027/logo.png" alt="うなぎ屋かわすい" width="178" height="195">
+<h1 class="fv2__ttl">新春福袋</h1>
+<p class="fv2__sub"><span>5種！</span><span>総選挙！</span></p>
+<p class="fv2__lead">かわすいスタッフ<b>5</b>名が本気で選んだ</p>
+<img class="fv2__don fv2__don--r" src="images/fv2027/don2.png" alt="" width="481" height="371">
+<img class="fv2__don fv2__don--l" src="images/fv2027/don1.png" alt="うな丼" width="490" height="364">
+<div class="fv2__kuji"><img src="images/fv2027/kuji.png" alt="かわすい福鰻くじ" width="303" height="214"><p>くじ付き</p></div>
+<p class="fv2__term"><span>販売期間</span>2026.12.24（木）0:00 〜 2027.1.18（月）13:59</p>''', card='')
 
 # 2 開運くじ
 blk('kuji', '''<p class="kuji__t"><em>さらに！</em>どの福袋を選んでも<br><em>開運「福鰻くじ」</em>が<br>付いてきます！</p>
@@ -118,7 +118,7 @@ html = '''<!DOCTYPE html>
 <title>【商品ページ】うなぎ屋かわすい 幸せ福袋2027（5種から選べる）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho+B1:wght@700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=Shippori+Mincho+B1:wght@700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="item.css?v=1216red">
 </head>
 <body>

@@ -183,5 +183,23 @@ ul{list-style:none}
 .caution__ttl{margin-bottom:6px}
 .kuji .card{padding:50px 36px}
 
+/* ===== FV（総選挙福袋.psd の素材から 1000×1500） ===== */
+.blk.fv2{height:1500px;padding:0;overflow:hidden;background:linear-gradient(180deg,#ae180d 0,#ae180d 300px,#fe7c4a 1380px)}
+.fv2>*{position:absolute}
+.fv2__photo{left:-43px;top:236px;width:1086px;max-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 130px);mask-image:linear-gradient(180deg,transparent 0,#000 130px)}
+.fv2__logo{left:40px;top:44px;width:190px}
+.fv2__ttl{left:250px;top:30px;margin:0;font-family:"Zen Maru Gothic",var(--goth);font-weight:900;font-size:168px;line-height:1.1;letter-spacing:.02em;color:#fff;text-shadow:5px 6px 0 #000,0 0 18px rgba(80,0,0,.45);white-space:nowrap}
+.fv2__sub{left:250px;top:232px;display:flex;gap:26px;margin:0;font-family:"Zen Maru Gothic",var(--goth);font-weight:900;font-size:84px;line-height:1;color:#fff;text-shadow:4px 5px 0 #000}
+.fv2__sub span:last-child{color:var(--gold)}
+.fv2__lead{left:50%;top:352px;transform:translateX(-50%);margin:0;padding:6px 34px;background:#000;color:#fff;font-weight:900;font-size:44px;line-height:1.4;white-space:nowrap}
+.fv2__lead b{font-family:var(--num);font-size:1.3em;line-height:1;color:var(--gold)}
+.fv2__don--r{right:-70px;top:1010px;width:560px;max-width:none;filter:drop-shadow(0 14px 20px rgba(80,0,0,.45))}
+.fv2__don--l{left:250px;top:1000px;width:575px;max-width:none;filter:drop-shadow(0 14px 20px rgba(80,0,0,.45))}
+.fv2__kuji{left:22px;top:1060px;width:330px;text-align:center}
+.fv2__kuji img{width:330px;transform:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.fv2__kuji p{margin-top:2px;font-family:"Zen Maru Gothic",var(--goth);font-weight:900;font-size:66px;line-height:1.2;color:#fff;text-shadow:4px 5px 0 #000}
+.fv2__term{left:0;right:0;bottom:0;margin:0;padding:18px 0 20px;background:#000;color:#fff;font-size:38px;line-height:1.3;text-align:center;white-space:nowrap}
+.fv2__term span{display:inline-block;margin-right:18px;padding:0 18px;background:var(--gold);color:#000;font-weight:900}
+
 /* 書き出し用：URLの最後に #b05 などを付けると、そのブロックだけ表示 */
 .wrap:has(.blk:target) .blk:not(:target){display:none}
