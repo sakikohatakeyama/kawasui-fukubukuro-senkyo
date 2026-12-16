@@ -56,6 +56,8 @@ section[id]{scroll-margin-top:60px}
 .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
 .hd img{height:24px;width:auto}
 .hd p{font-family:var(--hand);font-weight:700;font-size:15px;color:var(--sub);white-space:nowrap}
+/* スマホ・タブレット：ヘッダーを上に固定（ページ内リンクの着地点もヘッダー分下げる） */
+@media (max-width:1179px){.hd{position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.08)}html{scroll-padding-top:60px}}
 
 /* ---------- FV ---------- */
 .fv{position:relative;isolation:isolate;padding:24px 20px 0;text-align:center;background:
