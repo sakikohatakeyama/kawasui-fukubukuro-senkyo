@@ -513,6 +513,11 @@ section[id]{scroll-margin-top:60px}
 .is-photo{border:0;background:#efe9de}
 .is-photo::after{content:none!important}
 .is-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 一覧サムネ右下：開運くじ付 */
+.kb{position:absolute;right:6px;bottom:6px;z-index:1;width:36%;background:var(--red);border:2px solid #fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.is-photo .kb img{position:static;display:block;width:100%;height:auto}
+.kb b{display:block;padding:2px 0 3px;color:#fff;font-weight:900;font-size:12px;line-height:1.2;letter-spacing:.04em;text-align:center;white-space:nowrap}
+@media (max-width:480px){.kb{right:4px;bottom:4px;width:44%}.kb b{font-size:10px;letter-spacing:0}}
 .lu__ph.is-photo{border-bottom:3px solid #000}
 /* タイトルは明朝。影・縁取りなし、傾けない */
 .bt{font-weight:700}
@@ -594,8 +599,9 @@ section[id]{scroll-margin-top:60px}
 </aside>
 
 <!-- ===== PC 右レール：候補者5名（写真）と抽選 ===== -->
-<aside class="side side-r" aria-label="エントリー5名と抽選">
+<aside class="side side-r" aria-label="福鰻くじと抽選">
   <div class="side-in">
+    <!-- エントリー5名（12/16 いったん外す。戻すときはこのコメントを外す）
     <p class="side-r__ttl">エントリー5名</p>
     <div class="cand">
       <a href="#bag-a"><b>A</b><div class="ph ph--face is-photo"><img src="images/staff/a-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">雑賀<br>時短で楽ちん</span><span class="pr">6,980<small>円</small></span></a>
@@ -604,6 +610,7 @@ section[id]{scroll-margin-top:60px}
       <a href="#bag-d"><b>D</b><div class="ph ph--face is-photo"><img src="images/staff/d-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">小林<br>ボリューム</span><span class="pr">16,000<small>円</small></span></a>
       <a href="#bag-e"><b>E</b><div class="ph ph--face is-photo"><img src="images/staff/e-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">社長<br>ごちそう</span><span class="pr">19,800<small>円</small></span></a>
     </div>
+    -->
     <a class="side-kuji" href="#kuji">
       <small>福袋ご購入で先着<b>2027</b>名様に！</small>
       <img src="images/unakuji-2027.jpg" alt="2027 かわすい福鰻くじ　一等5000円OFFクーポンが当たるチャンス" width="1280" height="720" loading="lazy">
@@ -703,11 +710,11 @@ section[id]{scroll-margin-top:60px}
     <h2 class="h2"><b>5</b>人の答えが、<br><span class="uline"><b>5</b>つの福袋</span>になりました。</h2>
     <p class="lead">それぞれの想いから生まれた5つの「幸せ福袋」。どの福袋が、いちばん喜んでもらえるでしょうか？</p>
     <ul class="list">
-      <li><a href="#bag-a"><div class="ph ph--item is-photo"><img src="images/staff/a-list-1216.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>A</b><span>時短で楽ちん福袋</span></p><span class="by">楽天市場店長 雑賀</span><span class="pr">6,980<small>円</small></span><span class="go">中身を見る</span></a></li>
-      <li><a href="#bag-b"><div class="ph ph--item is-photo"><img src="images/staff/b-list-1216.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>B</b><span>食べ尽くせ！うなぎ七変化福袋</span></p><span class="by">営業担当 山本</span><span class="pr">11,500<small>円</small></span><span class="go">中身を見る</span></a></li>
-      <li><a href="#bag-c"><div class="ph ph--item is-photo"><img src="images/staff/c-list-1216.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>C</b><span>1週間の主役はこれで決まり！福袋</span></p><span class="by">受注担当 江川</span><span class="pr">12,960<small>円</small></span><span class="go">中身を見る</span></a></li>
-      <li><a href="#bag-d"><div class="ph ph--item is-photo"><img src="images/staff/d-list-1216.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>D</b><span>おすすめ<wbr>ボリューム福袋</span></p><span class="by">出荷担当 小林</span><span class="pr">16,000<small>円</small></span><span class="go">中身を見る</span></a></li>
-      <li><a href="#bag-e"><div class="ph ph--item is-photo"><img src="images/staff/e-list-1216.jpg" alt="" width="600" height="600" loading="lazy"></div><p class="lt"><b>E</b><span>社長のごちそう福袋</span></p><span class="by">社長</span><span class="pr">19,800<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-a"><div class="ph ph--item is-photo"><img src="images/staff/a-list-1216.jpg" alt="" width="600" height="600" loading="lazy"><span class="kb" aria-label="開運くじ付"><img src="images/unakuji-omote.jpg" alt="" width="400" height="243" loading="lazy"><b>開運くじ付</b></span></div><p class="lt"><b>A</b><span>時短で楽ちん福袋</span></p><span class="by">楽天市場店長 雑賀</span><span class="pr">6,980<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-b"><div class="ph ph--item is-photo"><img src="images/staff/b-list-1216.jpg" alt="" width="600" height="600" loading="lazy"><span class="kb" aria-label="開運くじ付"><img src="images/unakuji-omote.jpg" alt="" width="400" height="243" loading="lazy"><b>開運くじ付</b></span></div><p class="lt"><b>B</b><span>食べ尽くせ！うなぎ七変化福袋</span></p><span class="by">営業担当 山本</span><span class="pr">11,500<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-c"><div class="ph ph--item is-photo"><img src="images/staff/c-list-1216.jpg" alt="" width="600" height="600" loading="lazy"><span class="kb" aria-label="開運くじ付"><img src="images/unakuji-omote.jpg" alt="" width="400" height="243" loading="lazy"><b>開運くじ付</b></span></div><p class="lt"><b>C</b><span>1週間の主役はこれで決まり！福袋</span></p><span class="by">受注担当 江川</span><span class="pr">12,960<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-d"><div class="ph ph--item is-photo"><img src="images/staff/d-list-1216.jpg" alt="" width="600" height="600" loading="lazy"><span class="kb" aria-label="開運くじ付"><img src="images/unakuji-omote.jpg" alt="" width="400" height="243" loading="lazy"><b>開運くじ付</b></span></div><p class="lt"><b>D</b><span>おすすめ<wbr>ボリューム福袋</span></p><span class="by">出荷担当 小林</span><span class="pr">16,000<small>円</small></span><span class="go">中身を見る</span></a></li>
+      <li><a href="#bag-e"><div class="ph ph--item is-photo"><img src="images/staff/e-list-1216.jpg" alt="" width="600" height="600" loading="lazy"><span class="kb" aria-label="開運くじ付"><img src="images/unakuji-omote.jpg" alt="" width="400" height="243" loading="lazy"><b>開運くじ付</b></span></div><p class="lt"><b>E</b><span>社長のごちそう福袋</span></p><span class="by">社長</span><span class="pr">19,800<small>円</small></span><span class="go">中身を見る</span></a></li>
     </ul>
   </section>
 
