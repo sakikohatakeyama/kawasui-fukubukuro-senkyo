@@ -321,7 +321,8 @@ section[id]{scroll-margin-top:60px}
   .side-kuji img{max-height:calc(100vh - 362px);width:auto;max-width:100%;margin:0 auto}
   .side-r .side-gift{padding:18px 10px 20px}
   .side-r .side-gift .off{font-size:60px}
-  .side-gift{display:block;margin-top:14px;padding:12px 10px 12px;background:var(--ink);border-radius:10px;box-shadow:0 0 0 3px var(--gold) inset;transition:transform .2s}
+  .side-gift{display:block;margin-top:14px;padding:12px 10px 12px;background:#000;color:#fff;border:3px solid var(--gold);border-radius:10px;box-shadow:4px 4px 0 #000;transition:transform .2s,box-shadow .2s}
+  .side-gift:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 #000}
   .side-gift small{display:block;font-weight:900;font-size:19px;line-height:1.4}
   .side-gift .off{display:flex;justify-content:center;font-size:54px;margin:4px 0 0;color:var(--gold)}
   .sg-cp{display:block;margin-top:2px;font-weight:900;font-size:21px;letter-spacing:.06em;color:#fff}
@@ -618,12 +619,12 @@ section[id]{scroll-margin-top:60px}
     <a class="side-kuji" href="#kuji">
       <img src="images/unakuji-side.jpg?v=2" alt="年末年始！楽天市場店限定　2027 かわすい福鰻くじ　福袋購入で！5000円OFFクーポン当たるチャンス！" width="600" height="1100" loading="lazy">
     </a>
-    <div class="side-gift">
+    <a class="side-gift" href="#gift">
       <small>No.1福袋の購入者から<br>抽選5名様に</small>
       <span class="off"><b>5,000</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>
       <span class="sg-cp">クーポンプレゼント</span>
-      <a class="go" href="#gift">くわしく見る</a>
-    </div>
+      <span class="go">くわしく見る</span>
+    </a>
   </div>
 </aside>
 
