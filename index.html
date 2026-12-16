@@ -299,6 +299,14 @@ section[id]{scroll-margin-top:60px}
   .cand .nm{display:block;margin-top:8px;font-weight:900;font-size:15px;line-height:1.3}
   .cand .pr{display:block;font-family:var(--num);font-weight:600;font-size:24px;line-height:1.2;color:var(--red)}
   .cand .pr small{font-family:var(--goth);font-weight:900;font-size:14px}
+  .side-r{align-items:flex-start}
+  .side-r .side-in{margin:auto 0}
+  .side-kuji{display:block;margin-top:14px;padding:8px 8px 10px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+  .side-kuji:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 var(--ink)}
+  .side-kuji small{display:block;font-weight:900;font-size:14px;line-height:1.4}
+  .side-kuji small b{font-family:var(--num);font-weight:700;font-size:1.3em;color:var(--red);margin:0 .04em}
+  .side-kuji img{display:block;width:100%;height:auto;margin-top:6px;border-radius:4px}
+  .side-kuji .go{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:900;font-size:13px}
   .side-gift{display:block;margin-top:14px;padding:12px 10px 12px;background:var(--ink);border-radius:10px;box-shadow:0 0 0 3px var(--gold) inset;transition:transform .2s}
   .side-gift:hover{transform:translateY(-3px)}
   .side-gift small{display:block;font-weight:900;font-size:15px;line-height:1.4}
@@ -314,6 +322,7 @@ section[id]{scroll-margin-top:60px}
   .guide a{padding:6px 0}
   .cand .ph--face{width:58px}
   .side-gift .off{font-size:46px}
+  .side-kuji .go{display:none}
 }
 
 
@@ -587,6 +596,11 @@ section[id]{scroll-margin-top:60px}
       <a href="#bag-d"><b>D</b><div class="ph ph--face is-photo"><img src="images/staff/d-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">小林<br>ボリューム</span><span class="pr">16,000<small>円</small></span></a>
       <a href="#bag-e"><b>E</b><div class="ph ph--face is-photo"><img src="images/staff/e-face.jpg" alt="" width="400" height="400" loading="lazy"></div><span class="nm">社長<br>ごちそう</span><span class="pr">19,800<small>円</small></span></a>
     </div>
+    <a class="side-kuji" href="#kuji">
+      <small>福袋ご購入で先着<b>2027</b>名様に<br>開運「福鰻くじ」付き！</small>
+      <img src="images/unakuji-2027.jpg" alt="2027 かわすい福鰻くじ　一等5000円OFFクーポンが当たるチャンス" width="1280" height="720" loading="lazy">
+      <span class="go">くじについて見る</span>
+    </a>
     <a class="side-gift" href="#gift">
       <small>No.1福袋の購入者から<br>抽選5名様に</small>
       <span class="off"><b>5,000</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>
