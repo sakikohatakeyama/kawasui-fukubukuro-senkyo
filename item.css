@@ -150,7 +150,7 @@ ul{list-style:none}
 .caution .kome{position:absolute;left:0;font-style:normal}
 
 /* ===== 12/16 赤背景＋白カード・中央揃え（MOGU福袋のイメージ） ===== */
-.blk,.kuji,.pick,.bag1,.bag2,.bag3,.info,.caution,.senkyo{padding:56px 40px;border:0;background:var(--red) radial-gradient(circle at 50% 100%,transparent 26px,rgba(255,255,255,.07) 27px 30px,transparent 31px,transparent 38px,rgba(255,255,255,.07) 39px 42px,transparent 43px) 0 0/90px 46px;color:var(--ink);text-align:center}
+.blk,.kuji,.pick,.bag1,.bag2,.bag3,.info,.caution,.senkyo{padding:56px 40px;border:0;background:var(--red) url(images/shippo.png) 0 0/1000px 1600px repeat;color:var(--ink);text-align:center}
 .fv{padding:50px 50px 54px;color:#fff}
 .card{padding:54px 44px;background:#fff;border-radius:28px;box-shadow:0 10px 0 rgba(110,8,4,.35)}
 .card--dark{background:#000;color:#fff;border:8px solid var(--gold)}
