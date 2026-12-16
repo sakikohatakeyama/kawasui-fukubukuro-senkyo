@@ -1,0 +1,131 @@
+/* コンパクト版（各福袋＝2ブロック、価格小さめ） */
+.bagc1,.bagc2{padding:46px 40px}
+.bagc1 .bag__hd{margin-bottom:26px}
+.bagc1 .bag__l{width:120px;height:120px;font-size:88px}
+.bagc1 .bag__by{font-size:32px}
+.bagc1 .bag__ttl{font-size:60px}
+.bagc1 .card,.bagc2 .card{padding:40px 40px}
+.bagc1 .bag__catch{font-size:40px;line-height:1.5}
+.bagc1 .bag__img{width:680px;margin:22px auto 0;border-width:5px}
+/* 価格（小さめ・1行） */
+.pc{margin-top:26px;padding:18px 20px 16px;background:#000;color:#fff;border:6px solid var(--gold);border-radius:18px}
+.pc__was{font-size:34px;line-height:1.3}
+.pc__was b{font-family:var(--num);font-size:46px;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:5px}
+.pc__now{display:flex;justify-content:center;align-items:center;gap:16px;color:var(--gold);line-height:1}
+.pc__now i{flex:none;padding:8px 14px;background:var(--red);color:#fff;font-style:normal;font-weight:900;font-size:32px;line-height:1.2}
+.pc__now b{font-family:var(--num);font-weight:700;font-size:118px}
+.pc__now small{display:flex;flex-direction:column;align-items:flex-start;font-weight:900;font-size:48px;line-height:1.1}
+.pc__now small span{margin-top:4px;color:#fff;font-weight:700;font-size:24px}
+/* 2ブロック目 */
+.bagc2 .bag__mini{margin-bottom:24px}
+.bagc2 .inbox__l{font-size:44px;margin-bottom:6px}
+.bagc2 .inbox li{font-size:38px;padding:9px 0 9px 46px}
+.bagc2 .inbox li::before{top:26px;width:22px;height:22px}
+.bagc2 .ways-ttl{margin-top:30px;font-size:42px}
+.bagc2 .ways{gap:16px;margin-top:18px}
+.bagc2 .ways li{padding:18px 14px 16px}
+.bagc2 .ways p{font-size:36px}
+.bagc2 .ways small{font-size:28px}
+.bagc2 .week{gap:12px;margin-top:18px}
+.bagc2 .week li{padding:14px 18px;font-size:40px}
+.bagc2 .sep{margin:34px 0 30px;border:0;border-top:4px dashed var(--line)}
+.vc{display:flex;align-items:center;justify-content:center;gap:24px}
+.vc img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:6px solid var(--red)}
+.vc .voice__by{font-size:42px;text-align:left}
+.bagc2 .voice__q{margin-top:20px;font-size:44px}
+.bagc2 .voice__t{margin-top:14px;font-size:36px;line-height:1.7}
+.bagc2 .bag__sel{margin-top:26px;padding:18px 20px;font-size:32px}
+.bagc2 .bag__sel b{display:block}
+
+/* ===== 1ブロック版（福袋1つ＝白いカード1枚） ===== */
+.bagx{padding:34px 30px}
+.bagx .card{padding:36px 34px 32px}
+.bx__hd{display:flex;align-items:center;justify-content:center;gap:22px;text-align:left}
+.bx__hd .bag__l{width:110px;height:110px;font-size:80px;border-radius:16px}
+.bx__hd .bag__by{font-size:30px;color:var(--red)}
+.bx__hd .bag__ttl{font-size:54px;line-height:1.2}
+.bagx .bag__catch{margin-top:18px;font-size:36px;line-height:1.45}
+.bx__row{display:grid;grid-template-columns:420px 1fr;gap:26px;align-items:center;margin-top:22px;text-align:left}
+.bagx .bag__img{margin:0;border-width:4px}
+.bagx .bag__img .kb{right:10px;bottom:10px;width:30%}
+.bagx .inbox{margin:0;padding:0;border:0}
+.bagx .inbox__l{justify-content:flex-start;font-size:36px;margin-bottom:4px}
+.bagx .inbox__l span{font-size:26px}
+.bagx .inbox ul{display:block}
+.bagx .inbox li{font-size:31px;line-height:1.35;padding:8px 0 8px 34px;border-bottom-width:2px}
+.bagx .inbox li::before{left:2px;top:20px;width:18px;height:18px}
+.bagx .pc{margin-top:22px;padding:12px 16px 10px;border-width:5px}
+.bagx .pc__was{font-size:30px}
+.bagx .pc__was b{font-size:40px}
+.bagx .pc__now b{font-size:100px}
+.bagx .pc__now i{font-size:30px}
+.bagx .pc__now small{font-size:42px}
+.bagx .ways-ttl{margin-top:22px;font-size:36px}
+.bagx .ways{gap:12px;margin-top:12px}
+.bagx .ways li{padding:12px 10px 10px;border-width:3px}
+.bagx .ways b{font-size:26px}
+.bagx .ways p{margin-top:6px;font-size:32px}
+.bagx .ways small{margin-top:4px;font-size:26px;line-height:1.4}
+.bagx .ways .nt{font-size:24px}
+.bagx .week{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.bagx .week li{padding:12px 8px;font-size:30px;line-height:1.35;border-width:3px}
+.bagx .week b{display:block;margin:0;font-size:28px}
+.bx__v{margin-top:24px;padding-top:22px;border-top:4px dashed var(--line)}
+.bagx .vc{justify-content:center;gap:20px;text-align:left}
+.bagx .vc img{width:110px;height:110px;border-width:5px}
+.bagx .voice__by{font-size:30px;line-height:1.3}
+.bagx .voice__by small{font-size:26px}
+.bagx .voice__q{margin-top:4px;font-size:36px;line-height:1.35;text-align:left}
+.bagx .voice__t{margin-top:14px;font-size:31px;line-height:1.65}
+.bagx .bag__sel{margin-top:18px;padding:12px 16px;font-size:28px;border-radius:12px}
+.bagx .bag__sel b{display:inline}
+/* 1ブロック版：1500px以内に詰める */
+.bx__hd .bag__l{flex:none;display:grid;place-items:center;width:96px;height:96px;background:var(--red);color:#fff;font-family:var(--num);font-weight:700;font-size:70px;line-height:1;border-radius:16px}
+.bx__hd .bag__ttl{font-size:46px;white-space:nowrap}
+.bx__hd .bag__by{font-size:28px}
+.bagx .bag__catch{margin-top:14px;font-size:34px}
+.bx__row{grid-template-columns:380px 1fr;margin-top:18px}
+.bagx .pc{margin-top:18px}
+.bagx .pc__now b{font-size:92px}
+.bagx .ways-ttl{margin-top:18px;font-size:32px}
+.bagx .ways{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.bagx .ways li{padding:10px 6px 8px;border-radius:12px}
+.bagx .ways b{font-size:22px;padding:2px 10px}
+.bagx .ways p{font-size:26px;line-height:1.3}
+.bagx .ways small{font-size:21px;line-height:1.35}
+.bagx .ways .nt{font-size:19px}
+.bagx .week{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.bagx .week li{padding:10px 6px;font-size:24px;line-height:1.3}
+.bagx .week b{font-size:24px}
+.bx__v{margin-top:18px;padding-top:16px}
+.bagx .vc img{width:96px;height:96px}
+.bagx .voice__q{font-size:32px}
+.bagx .voice__t{margin-top:10px;font-size:29px;line-height:1.6}
+.bagx .bag__sel{margin-top:14px;padding:10px 14px;font-size:26px}
+/* さらに詰める */
+.bagx{padding:24px 26px}
+.bagx .card{padding:28px 30px 24px}
+.bx__hd .bag__l{width:84px;height:84px;font-size:62px}
+.bx__hd .bag__ttl{font-size:42px}
+.bx__hd .bag__by{font-size:26px}
+.bagx .bag__catch{margin-top:12px;font-size:31px}
+.bx__row{grid-template-columns:360px 1fr;gap:22px;margin-top:14px}
+.bagx .inbox__l{font-size:32px}
+.bagx .inbox li{font-size:28px;padding:6px 0 6px 30px}
+.bagx .inbox li::before{top:17px;width:16px;height:16px}
+.bagx .pc{margin-top:14px;padding:8px 14px 8px}
+.bagx .pc__was{font-size:28px}
+.bagx .pc__was b{font-size:36px}
+.bagx .pc__now b{font-size:84px}
+.pc__note{margin-top:2px;font-size:24px;font-weight:700;color:#fff}
+.bagx .ways-ttl{margin-top:14px;font-size:30px}
+.bagx .week{grid-template-columns:repeat(3,1fr)}
+.bagx .week li{font-size:26px}
+.bagx .week b{font-size:26px}
+.bx__v{margin-top:14px;padding-top:12px}
+.bagx .vc{gap:16px}
+.bagx .vc img{width:84px;height:84px}
+.bagx .voice__by{font-size:26px}
+.bagx .voice__q{font-size:30px}
+.bagx .voice__t{margin-top:8px;font-size:27px;line-height:1.55}
+.bagx .bag__sel{margin-top:12px;padding:8px 12px;font-size:24px}

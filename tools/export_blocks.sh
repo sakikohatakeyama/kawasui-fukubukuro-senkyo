@@ -8,7 +8,7 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 T="$(mktemp -d)"
 i=0
 for h in $1; do i=$((i+1)); n=$(printf "%02d" $i)
-  "$C" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=8000 --window-size=1000,$h --screenshot="$T/b$n.png" "http://127.0.0.1:8768/item.html?x=$n#b$n" >/dev/null 2>&1
+  "$C" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=8000 --window-size=1000,$h --screenshot="$T/b$n.png" "http://127.0.0.1:8768/${PAGE:-item.html}?x=$n#b$n" >/dev/null 2>&1
   sips -s format jpeg -s formatOptions 88 "$T/b$n.png" --out "$O/fukubukuro2027_$n.jpg" >/dev/null
 done
 echo "$i blocks -> $O"

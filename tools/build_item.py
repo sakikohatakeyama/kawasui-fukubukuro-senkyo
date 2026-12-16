@@ -64,29 +64,65 @@ blk('senkyo', '''<p class="senkyo__lb">ただいま開催中</p>
 <p class="senkyo__off"><b>5,000</b><span><i>円</i><i>OFF</i></span></p>
 <p class="senkyo__cp">クーポンプレゼント</p>''', card='card card--dark')
 
-# 各福袋（1：見出し＋写真　2：セット内容＋価格　3：食べ方（あれば）＋ひとこと）
-for b in bags:
-    k = b['k']; lk = k.lower()
-    blk(f'bag1 bag-{lk}', head=f'''<div class="bag__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{b["ttl"]}</h2></div></div>\n''', body=f'''<p class="bag__catch">{b["catch"]}</p>
-<div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>''')
-    blk(f'bag2 bag-{lk}', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=f'''<div class="inbox">
-<p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p>
-<ul>{b["items"]}</ul>
-</div>
-<div class="price">
-<p class="price__was">約<b>{b["was"]}</b>円相当が</p>
-<p class="price__now"><i>特別<br>価格</i><b>{b["now"]}</b><small>円</small></p>
-<p class="price__tax">{b["note"]}</p>
-</div>''')
-    if b['extra']:
-        blk(f'bag3 bag-{lk} is-extra', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=note_small(b['extra']))
-    blk(f'bag3 bag-{lk}', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=f'''<div class="voice">
-<img src="images/staff/{lk}-face.jpg" alt="" width="400" height="400">
-<p class="voice__by">{b["by"]}</p>
-</div>
+COMPACT = os.environ.get('COMPACT') == '1'
+def pcnote(n):
+    t = re.sub(r'^\s*税込\s*(<br>)?\s*', '', n).strip()
+    return f'<p class="pc__note">{t}</p>' if t else ''
+SPLIT = set(os.environ.get('SPLIT', '').upper())   # コンパクト版でひとことを別ブロックにする福袋
+if not COMPACT:
+    # 各福袋（1：見出し＋写真　2：セット内容＋価格　3：食べ方（あれば）＋ひとこと）
+    for b in bags:
+        k = b['k']; lk = k.lower()
+        blk(f'bag1 bag-{lk}', head=f'''<div class="bag__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{b["ttl"]}</h2></div></div>\n''', body=f'''<p class="bag__catch">{b["catch"]}</p>
+    <div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>''')
+        blk(f'bag2 bag-{lk}', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=f'''<div class="inbox">
+    <p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p>
+    <ul>{b["items"]}</ul>
+    </div>
+    <div class="price">
+    <p class="price__was">約<b>{b["was"]}</b>円相当が</p>
+    <p class="price__now"><i>特別<br>価格</i><b>{b["now"]}</b><small>円</small></p>
+    <p class="price__tax">{b["note"]}</p>
+    </div>''')
+        if b['extra']:
+            blk(f'bag3 bag-{lk} is-extra', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=note_small(b['extra']))
+        blk(f'bag3 bag-{lk}', head=f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n', body=f'''<div class="voice">
+    <img src="images/staff/{lk}-face.jpg" alt="" width="400" height="400">
+    <p class="voice__by">{b["by"]}</p>
+    </div>
+    <p class="voice__q">{b["q"]}</p>
+    <p class="voice__t">{b["voice"]}</p>
+    <p class="bag__sel">ご注文の際は選択肢で<br><b>「{k}：{flat(b["ttl"])}」</b><br>をお選びください</p>''')
+
+
+else:
+  # コンパクト版（1：見出し＋写真＋価格　2：セット内容＋食べ方＋ひとこと）
+  for b in bags:
+    k = b['k']; lk = k.lower(); mini = f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n'
+    if os.environ.get('ONE') != '1': blk(f'bagc1 bag-{lk}', head=f'''<div class="bag__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{b["ttl"]}</h2></div></div>\n''', body=f'''<p class="bag__catch">{b["catch"]}</p>
+<div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>
+<div class="pc"><p class="pc__was">約<b>{b["was"]}</b>円相当が</p><p class="pc__now"><i>特別価格</i><b>{b["now"]}</b><small>円<span>{b["note"]}</span></small></p></div>''')
+    voice = f'''<div class="vc"><img src="images/staff/{lk}-face.jpg" alt="" width="400" height="400"><p class="voice__by">{b["by"]}</p></div>
 <p class="voice__q">{b["q"]}</p>
 <p class="voice__t">{b["voice"]}</p>
-<p class="bag__sel">ご注文の際は選択肢で<br><b>「{k}：{flat(b["ttl"])}」</b><br>をお選びください</p>''')
+<p class="bag__sel">ご注文の際は選択肢で<b>「{k}：{flat(b["ttl"])}」</b>をお選びください</p>'''
+    lst = f'''<div class="inbox"><p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p><ul>{b["items"]}</ul></div>'''
+    ex = note_small(b['extra']) if b['extra'] else ''
+    if os.environ.get('ONE') == '1':   # 1ブロック版：白いカード1枚に全部
+        blk(f'bagx bag-{lk}', body=f'''<div class="bx__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{flat(b["ttl"])}</h2></div></div>
+<p class="bag__catch">{b["catch"]}</p>
+<div class="bx__row"><div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>
+<div class="inbox"><p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p><ul>{b["items"]}</ul></div></div>
+<div class="pc"><p class="pc__was">約<b>{b["was"]}</b>円相当が</p><p class="pc__now"><i>特別価格</i><b>{b["now"]}</b><small>円<span>税込</span></small></p>{pcnote(b["note"])}</div>
+{ex}
+<div class="bx__v"><div class="vc"><img src="images/staff/{lk}-face.jpg" alt="" width="400" height="400"><div><p class="voice__by">{b["by"]}</p><p class="voice__q">{b["q"]}</p></div></div>
+<p class="voice__t">{b["voice"]}</p></div>
+<p class="bag__sel">ご注文の際は選択肢で<b>「{k}：{flat(b["ttl"])}」</b>をお選びください</p>''')
+    elif k in SPLIT:
+        blk(f'bagc2 bag-{lk}', head=mini, body=lst + ex)
+        blk(f'bagc2 bag-{lk}', head=mini, body=voice)
+    else:
+        blk(f'bagc2 bag-{lk}', head=mini, body=lst + ex + '<hr class="sep">' + voice)
 
 # 商品情報
 blk('info', head='<h2 class="h2"><small>INFORMATION</small>商品情報</h2>\n', body='''<table>
@@ -128,5 +164,7 @@ html = '''<!DOCTYPE html>
 </body>
 </html>
 '''
-open(os.path.join(R, 'item.html'), 'w', encoding='utf-8').write(html)
-print('ok item.html', len(blocks), 'blocks')
+OUTN = 'item-compact.html' if COMPACT else 'item.html'
+if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=2">\n</head>')
+open(os.path.join(R, OUTN), 'w', encoding='utf-8').write(html)
+print('ok', OUTN, len(blocks), 'blocks')
