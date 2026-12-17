@@ -176,6 +176,6 @@ html = '''<!DOCTYPE html>
 </html>
 '''
 OUTN = os.environ.get('OUT', 'item.html')
-if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=3">\n<link rel="stylesheet" href="item-ref.css?v=3">\n</head>')
+if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=3">\n<link rel="stylesheet" href="item-ref.css?v=4">\n</head>')
 open(os.path.join(R, OUTN), 'w', encoding='utf-8').write(html)
 print('ok', OUTN, len(blocks), 'blocks')
