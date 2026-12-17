@@ -71,6 +71,12 @@ for n, im in enumerate(d['imgs']):
         a = Image.open(f).convert('RGBA'); s0 = min(a.size); a = a.crop(((a.width - s0) // 2, (a.height - s0) // 2, (a.width + s0) // 2, (a.height + s0) // 2))
         m = Image.new('L', a.size, 0); ImageDraw.Draw(m).ellipse([0, 0, s0 - 1, s0 - 1], fill=255); a.putalpha(m)
         f = os.path.join(TMP, f'{SID}_{n}_{im["nm"]}.png'); a.save(f)
+    else:   # object-fit:cover の写真は枠の比率に合わせて中央で切り抜く
+        a = Image.open(f); bw, bh = im['w'], im['h']
+        if bw > 0 and bh > 0 and abs(a.width / a.height - bw / bh) > 0.02:
+            if a.width / a.height > bw / bh: nw = int(a.height * bw / bh); a = a.crop(((a.width - nw) // 2, 0, (a.width + nw) // 2, a.height))
+            else: nh = int(a.width * bh / bw); a = a.crop((0, (a.height - nh) // 2, a.width, (a.height + nh) // 2))
+            f = os.path.join(TMP, f'{SID}_{n}_cover_{im["nm"]}'); a.save(f)
     items.append(dict(t='img', f=f, x=im['x'] * K, y=im['y'] * K, w=im['w'] * K, h=im['h'] * K, nm=im['nm']))
 def font(ff, fw):
     f0 = ff.split(',')[0].strip('" ')

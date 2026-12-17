@@ -110,7 +110,7 @@ else:
     lst = f'''<div class="inbox"><p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p><ul>{b["items"]}</ul></div>'''
     ex = note_small(b['extra']) if b['extra'] else ''
     if os.environ.get('REF', '1') == '1':   # 12/17 ユーザー見本の並び：見出し→写真→中身＋価格→ひとこと
-        blk(f'bagr bag-{lk}' + (' has-ex' if b['extra'] else ''), card='', body=f'''<div class="br__hd"><div class="br__no"><p>エントリーNo.{k}</p><span>{k}</span></div>
+        blk(f'bagr bag-{lk}' + (' has-ex' if b['extra'] else ''), card='', body=f'''<div class="br__hd"><div class="br__no"><p>＼ エントリーNo.{k} ／</p><span><i></i>{k}</span></div>
 <div class="br__t"><h2>{flat(b["ttl"]) if len(flat(b["ttl"])) <= 9 else b["ttl"]}</h2><p>{b["catch"]}</p></div></div>
 <div class="br__ph"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>
 <div class="br__mid"><div class="br__in"><p class="br__lb">福袋の中身</p><ul>{b["items"]}</ul></div>
@@ -176,6 +176,6 @@ html = '''<!DOCTYPE html>
 </html>
 '''
 OUTN = os.environ.get('OUT', 'item.html')
-if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=3">\n<link rel="stylesheet" href="item-ref.css?v=4">\n</head>')
+if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=3">\n<link rel="stylesheet" href="item-ref.css?v=5">\n</head>')
 open(os.path.join(R, OUTN), 'w', encoding='utf-8').write(html)
 print('ok', OUTN, len(blocks), 'blocks')
