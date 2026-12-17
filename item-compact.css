@@ -129,3 +129,47 @@
 .bagx .voice__q{font-size:30px}
 .bagx .voice__t{margin-top:8px;font-size:27px;line-height:1.55}
 .bagx .bag__sel{margin-top:12px;padding:8px 12px;font-size:24px}
+
+/* ===== 写真なし・1000×1000の正方形版 ===== */
+.bagx.sq{height:1000px;display:flex;align-items:center;padding:30px 30px}
+.bagx.sq .card{width:100%;padding:30px 36px 26px}
+.bagx.sq .bx__row{display:block;margin-top:14px}
+.bagx.sq .inbox{padding:14px 22px 10px;background:var(--cream,#faf5ea);border-radius:16px}
+.bagx.sq .inbox__l{justify-content:center}
+.bagx.sq .inbox ul{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.bagx.sq .inbox li{font-size:27px}
+.bagx.sq.bag-a .inbox ul,.bagx.sq.bag-b .inbox ul,.bagx.sq.bag-d .inbox ul{grid-template-columns:1fr}
+/* 正方形版：ひとことは見出しだけ、食べ方は組み合わせだけ */
+.bagx.sq{padding:24px 26px}
+.bagx.sq .voice__t,.bagx.sq .ways small{display:none}
+.bagx.sq .ways li{padding:12px 6px 10px}
+.bagx.sq .ways p{font-size:28px}
+.bagx.sq .bx__v{margin-top:14px;padding-top:14px}
+/* 正方形版：さらに詰める */
+.bagx.sq .card{padding:24px 30px 20px}
+.bagx.sq .bag__catch{font-size:27px;margin-top:10px}
+.bagx.sq .bx__row{margin-top:10px}
+.bagx.sq .inbox{padding:10px 20px 6px}
+.bagx.sq .inbox__l{font-size:30px;margin-bottom:0}
+.bagx.sq .inbox ul,.bagx.sq.bag-a .inbox ul,.bagx.sq.bag-b .inbox ul,.bagx.sq.bag-d .inbox ul{grid-template-columns:1fr 1fr}
+.bagx.sq .inbox li{font-size:25px;padding:5px 0 5px 26px;line-height:1.3}
+.bagx.sq .inbox li::before{top:15px;width:14px;height:14px}
+.bagx.sq .pc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:18px;margin-top:12px;padding:6px 14px}
+.bagx.sq .pc__was{font-size:26px}
+.bagx.sq .pc__was b{font-size:32px}
+.bagx.sq .pc__now b{font-size:76px}
+.bagx.sq .pc__now i{font-size:26px;padding:6px 10px}
+.bagx.sq .pc__now small{font-size:36px}
+.bagx.sq .pc__note{flex-basis:100%;margin:0 0 2px;font-size:22px}
+.bagx.sq .ways-ttl{margin-top:10px;font-size:27px}
+.bagx.sq .ways,.bagx.sq .week{margin-top:6px}
+.bagx.sq .ways li{padding:8px 4px 6px}
+.bagx.sq .ways p{font-size:25px;margin-top:4px}
+.bagx.sq .week li{padding:8px 4px;font-size:24px}
+.bagx.sq .week b{font-size:24px}
+.bagx.sq .bx__v{margin-top:10px;padding-top:10px}
+.bagx.sq .vc img{width:76px;height:76px}
+.bagx.sq .voice__q{font-size:28px}
+.bagx.sq .bag__sel{margin-top:10px;font-size:23px}
+/* A・Dは余裕があるので、ひとことの本文も出す */
+.bagx.sq.bag-a .voice__t,.bagx.sq.bag-d .voice__t{display:block;font-size:26px;line-height:1.55}

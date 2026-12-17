@@ -64,6 +64,7 @@ blk('senkyo', '''<p class="senkyo__lb">ただいま開催中</p>
 <p class="senkyo__off"><b>5,000</b><span><i>円</i><i>OFF</i></span></p>
 <p class="senkyo__cp">クーポンプレゼント</p>''', card='card card--dark')
 
+SQ = os.environ.get('SQ') == '1'   # 写真なし・正方形
 COMPACT = os.environ.get('COMPACT', '1') == '1'   # 12/17〜 1枚版が本番
 def pcnote(n):
     t = re.sub(r'^\s*税込\s*(<br>)?\s*', '', n).strip()
@@ -109,9 +110,10 @@ else:
     lst = f'''<div class="inbox"><p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p><ul>{b["items"]}</ul></div>'''
     ex = note_small(b['extra']) if b['extra'] else ''
     if os.environ.get('ONE', '1') == '1':   # 1ブロック版：白いカード1枚に全部
-        blk(f'bagx bag-{lk}', body=f'''<div class="bx__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{flat(b["ttl"])}</h2></div></div>
+        photo = '' if SQ else f'<div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>'
+        blk(f'bagx bag-{lk}' + (' sq' if SQ else ''), body=f'''<div class="bx__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{flat(b["ttl"])}</h2></div></div>
 <p class="bag__catch">{b["catch"]}</p>
-<div class="bx__row"><div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>
+<div class="bx__row">{photo}
 <div class="inbox"><p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p><ul>{b["items"]}</ul></div></div>
 <div class="pc"><p class="pc__was">約<b>{b["was"]}</b>円相当が</p><p class="pc__now"><i>特別価格</i><b>{b["now"]}</b><small>円<span>税込</span></small></p>{pcnote(b["note"])}</div>
 {ex}
