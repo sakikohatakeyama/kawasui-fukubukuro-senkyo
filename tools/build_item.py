@@ -64,7 +64,7 @@ blk('senkyo', '''<p class="senkyo__lb">ただいま開催中</p>
 <p class="senkyo__off"><b>5,000</b><span><i>円</i><i>OFF</i></span></p>
 <p class="senkyo__cp">クーポンプレゼント</p>''', card='card card--dark')
 
-COMPACT = os.environ.get('COMPACT') == '1'
+COMPACT = os.environ.get('COMPACT', '1') == '1'   # 12/17〜 1枚版が本番
 def pcnote(n):
     t = re.sub(r'^\s*税込\s*(<br>)?\s*', '', n).strip()
     return f'<p class="pc__note">{t}</p>' if t else ''
@@ -99,7 +99,7 @@ else:
   # コンパクト版（1：見出し＋写真＋価格　2：セット内容＋食べ方＋ひとこと）
   for b in bags:
     k = b['k']; lk = k.lower(); mini = f'<p class="bag__mini"><span>{k}</span>{flat(b["ttl"])}</p>\n'
-    if os.environ.get('ONE') != '1': blk(f'bagc1 bag-{lk}', head=f'''<div class="bag__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{b["ttl"]}</h2></div></div>\n''', body=f'''<p class="bag__catch">{b["catch"]}</p>
+    if os.environ.get('ONE', '1') != '1': blk(f'bagc1 bag-{lk}', head=f'''<div class="bag__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{b["ttl"]}</h2></div></div>\n''', body=f'''<p class="bag__catch">{b["catch"]}</p>
 <div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>
 <div class="pc"><p class="pc__was">約<b>{b["was"]}</b>円相当が</p><p class="pc__now"><i>特別価格</i><b>{b["now"]}</b><small>円<span>{b["note"]}</span></small></p></div>''')
     voice = f'''<div class="vc"><img src="images/staff/{lk}-face.jpg" alt="" width="400" height="400"><p class="voice__by">{b["by"]}</p></div>
@@ -108,7 +108,7 @@ else:
 <p class="bag__sel">ご注文の際は選択肢で<b>「{k}：{flat(b["ttl"])}」</b>をお選びください</p>'''
     lst = f'''<div class="inbox"><p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p><ul>{b["items"]}</ul></div>'''
     ex = note_small(b['extra']) if b['extra'] else ''
-    if os.environ.get('ONE') == '1':   # 1ブロック版：白いカード1枚に全部
+    if os.environ.get('ONE', '1') == '1':   # 1ブロック版：白いカード1枚に全部
         blk(f'bagx bag-{lk}', body=f'''<div class="bx__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{flat(b["ttl"])}</h2></div></div>
 <p class="bag__catch">{b["catch"]}</p>
 <div class="bx__row"><div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>
@@ -164,7 +164,7 @@ html = '''<!DOCTYPE html>
 </body>
 </html>
 '''
-OUTN = 'item-compact.html' if COMPACT else 'item.html'
-if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=2">\n</head>')
+OUTN = os.environ.get('OUT', 'item.html')
+if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=3">\n</head>')
 open(os.path.join(R, OUTN), 'w', encoding='utf-8').write(html)
 print('ok', OUTN, len(blocks), 'blocks')
