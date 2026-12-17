@@ -1,0 +1,88 @@
+/* ===== 12/17 福袋A〜E：ユーザー見本の並び ===== */
+.blk.bagr{padding:0;background:#fff;color:var(--ink)}
+.br__hd{display:flex;align-items:center;gap:34px;padding:34px 40px 30px}
+.br__no{flex:none;width:190px;text-align:center}
+.br__no p{font-family:var(--goth);font-weight:900;font-size:22px;color:var(--red);letter-spacing:.06em;white-space:nowrap}
+.br__no p::before{content:"＼ "}.br__no p::after{content:" ／"}
+.br__no span{display:grid;place-items:center;width:150px;height:150px;margin:10px auto 0;background:var(--red);color:#fff;border-radius:50%;font-family:var(--num);font-weight:700;font-size:100px;line-height:1;box-shadow:inset 0 0 0 7px var(--red),inset 0 0 0 10px #fff}
+.br__t{flex:1;min-width:0}
+.br__t h2{font-family:var(--heavy);font-weight:800;font-size:76px;line-height:1.15;letter-spacing:.01em;text-wrap:balance}
+.br__t p{margin-top:14px;font-family:var(--heavy);font-weight:800;font-size:31px;line-height:1.45;text-wrap:balance}
+.br__t p span{display:inline}
+.br__t p em{font-style:normal;background:none;color:inherit}
+.br__ph{position:relative;height:740px;overflow:hidden;background:#b5140c}
+.br__ph img:first-child{width:100%;height:100%;object-fit:cover}
+.br__ph .kb{position:absolute;right:24px;bottom:22px;width:210px;height:auto}
+.bagr.has-ex .br__ph{height:560px}
+.br__mid{display:grid;grid-template-columns:1fr 1fr;border-bottom:4px solid var(--ink)}
+.br__in{padding:22px 20px 18px;text-align:center}
+.br__lb{display:inline-block;padding:4px 22px;background:var(--ink);color:#fff;font-weight:900;font-size:28px;line-height:1.4}
+.br__in ul{margin-top:10px;border-top:3px solid var(--ink)}
+.br__in li{padding:12px 4px;border-bottom:2px dashed var(--line);font-size:27px;line-height:1.4;list-style:none}
+.br__in li:last-child{border-bottom:0}
+.br__in li::before{display:none}
+.br__pr{margin:14px 0 -4px;padding:22px 18px 18px;border:6px solid var(--ink);border-bottom:0;border-radius:14px 0 0 0;text-align:center;background:#fff}
+.br__was{font-size:34px;color:var(--sub)}
+.br__now{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;color:var(--red);line-height:1}
+.br__now i{flex:none;display:grid;place-items:center;width:96px;height:96px;background:var(--red);color:#fff;border-radius:50%;font-style:normal;font-weight:900;font-size:26px;line-height:1.15}
+.br__now b{font-family:var(--num);font-weight:700;font-size:118px;letter-spacing:-.01em;background:linear-gradient(transparent 70%,#fde58a 70%)}
+.br__now small{align-self:flex-end;margin-bottom:12px;font-weight:900;font-size:46px}
+.br__tax{margin-top:6px;font-size:22px;color:var(--sub);line-height:1.4}
+.br__ex{padding:20px 36px 4px;text-align:center}
+.br__ex .ways-ttl{margin:0;font-size:32px}
+.br__ex .ways{grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.br__ex .ways li{padding:10px 6px 8px;border-width:3px;border-radius:12px}
+.br__ex .ways b{font-size:22px;padding:2px 10px}
+.br__ex .ways p{margin-top:6px;font-size:26px;line-height:1.3}
+.br__ex .ways small{font-size:21px;line-height:1.35}
+.br__ex .ways .nt{font-size:19px}
+.br__ex .week{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.br__ex .week li{padding:10px 6px;font-size:27px;line-height:1.3;border-width:3px}
+.br__ex .week b{display:block;margin:0;font-size:27px}
+.br__v{display:flex;align-items:center;gap:26px;padding:26px 30px 30px}
+.br__face{flex:none;width:190px;text-align:center}
+.br__face img{width:160px;height:160px;border-radius:50%;object-fit:cover;background:#eee}
+.br__face p{margin-top:8px;font-size:22px;line-height:1.35}
+.br__face p small,.br__face p span{font-size:inherit}
+.br__face p br+*,.br__face p b{font-size:28px}
+.br__msg{flex:1;padding:20px 26px;background:var(--paper);border-radius:6px;text-align:center}
+.br__q{color:var(--red);font-weight:900;font-size:33px;line-height:1.4}
+.br__txt{margin-top:10px;font-size:27px;font-weight:500;line-height:1.7;text-align:left}
+.br__face p{font-size:28px;font-weight:900}
+.br__face p small{display:block;font-size:21px;font-weight:700;color:var(--sub)}
+/* 1500px以内へ */
+.br__hd{padding:26px 34px 22px;gap:26px}
+.br__no{width:170px}
+.br__no span{width:130px;height:130px;font-size:86px}
+.br__t h2{font-size:72px}
+.br__t p{margin-top:8px;font-size:28px;text-wrap:wrap}
+.br__ph{height:700px}
+.bagr.has-ex .br__ph{height:420px}
+.br__in{padding:16px 14px 12px}
+.br__lb{font-size:24px;padding:2px 18px}
+.br__in ul{margin-top:8px}
+.br__in li{padding:7px 2px;font-size:23px;line-height:1.35}
+.br__pr{margin:12px 0 -4px;padding:14px 12px 10px}
+.br__was{font-size:28px}
+.br__now i{width:84px;height:84px;font-size:23px}
+.br__now b{font-size:104px}
+.br__now small{font-size:40px;margin-bottom:8px}
+.br__tax{font-size:20px;margin-top:2px}
+.br__ex{padding:14px 30px 0}
+.br__ex .ways-ttl{font-size:27px}
+.br__ex .ways{margin-top:8px}
+.br__ex .ways small{display:none}
+.br__ex .week{margin-top:8px}
+.br__ex .week li{font-size:24px;padding:8px 4px}
+.br__ex .week b{font-size:24px}
+.br__v{padding:18px 26px 22px;gap:20px}
+.br__face{width:160px}
+.br__face img{width:136px;height:136px}
+.br__face p{font-size:24px}
+.br__face p small{font-size:19px}
+.br__msg{padding:14px 20px}
+.br__q{font-size:29px}
+.br__txt{margin-top:6px;font-size:24px;line-height:1.6}
+.bagr.bag-c .br__ph{height:368px}
+.bagr.bag-e .br__ph{height:540px}
+.bagr.bag-b .br__t h2,.bagr.bag-c .br__t h2{font-size:62px}

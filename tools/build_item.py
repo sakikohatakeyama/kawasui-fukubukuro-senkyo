@@ -109,7 +109,16 @@ else:
 <p class="bag__sel">ご注文の際は選択肢で<b>「{k}：{flat(b["ttl"])}」</b>をお選びください</p>'''
     lst = f'''<div class="inbox"><p class="inbox__l">セット内容<span>{count(b["items"])}品</span></p><ul>{b["items"]}</ul></div>'''
     ex = note_small(b['extra']) if b['extra'] else ''
-    if os.environ.get('ONE', '1') == '1':   # 1ブロック版：白いカード1枚に全部
+    if os.environ.get('REF', '1') == '1':   # 12/17 ユーザー見本の並び：見出し→写真→中身＋価格→ひとこと
+        blk(f'bagr bag-{lk}' + (' has-ex' if b['extra'] else ''), card='', body=f'''<div class="br__hd"><div class="br__no"><p>エントリーNo.{k}</p><span>{k}</span></div>
+<div class="br__t"><h2>{flat(b["ttl"]) if len(flat(b["ttl"])) <= 9 else b["ttl"]}</h2><p>{b["catch"]}</p></div></div>
+<div class="br__ph"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>
+<div class="br__mid"><div class="br__in"><p class="br__lb">福袋の中身</p><ul>{b["items"]}</ul></div>
+<div class="br__pr"><p class="br__was">約{b["was"]}円相当が</p><p class="br__now"><i>特別<br>価格</i><b>{b["now"]}</b><small>円</small></p><p class="br__tax">{b["note"]}</p></div></div>
+{('<div class="br__ex">' + ex + '</div>') if ex else ''}
+<div class="br__v"><div class="br__face"><img src="images/staff/{lk}-face.jpg" alt="" width="400" height="400"><p>{b["by"]}</p></div>
+<div class="br__msg"><p class="br__q">{b["q"]}</p><p class="br__txt">{b["voice"]}</p></div></div>''')
+    elif os.environ.get('ONE', '1') == '1':   # 1ブロック版：白いカード1枚に全部
         photo = '' if SQ else f'<div class="bag__img"><img src="images/staff/{lk}-box-1216.jpg" alt="{flat(b["ttl"])}の中身" width="1000" height="1000"><img class="kb" src="images/kaiun-kuji.png" alt="開運くじ付" width="372" height="310"></div>'
         blk(f'bagx bag-{lk}' + (' sq' if SQ else ''), body=f'''<div class="bx__hd"><span class="bag__l">{k}</span><div><p class="bag__by">{role[k]}が選んだ</p><h2 class="bag__ttl">{flat(b["ttl"])}</h2></div></div>
 <p class="bag__catch">{b["catch"]}</p>
@@ -167,6 +176,6 @@ html = '''<!DOCTYPE html>
 </html>
 '''
 OUTN = os.environ.get('OUT', 'item.html')
-if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=3">\n</head>')
+if COMPACT: html = html.replace('</head>', '<link rel="stylesheet" href="item-compact.css?v=3">\n<link rel="stylesheet" href="item-ref.css?v=3">\n</head>')
 open(os.path.join(R, OUTN), 'w', encoding='utf-8').write(html)
 print('ok', OUTN, len(blocks), 'blocks')
